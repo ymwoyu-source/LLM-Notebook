@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-slate-800 antialiased;
+    font-feature-settings: "kern", "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  .dark body {
+    @apply bg-paper-dark text-slate-200;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-brand-200 text-ink;
+  }
+  /* 可见键盘焦点：琥珀环 */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/70 ring-offset-2 ring-offset-paper dark:ring-offset-paper-dark;
+  }
+  /* 细滚动条 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(214 211 209) transparent;
+  }
+  .dark * {
+    scrollbar-color: rgb(68 64 60) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300/70 dark:bg-slate-700/70;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* 眉标题：等宽、大写、字距拉开，配琥珀提示符 */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400;
+  }
+  .eyebrow::before {
+    content: "▸";
+    @apply text-brand-500;
+  }
+
+  /* 卡片：细暖边 + 柔和阴影，hover 轻抬 */
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900;
+  }
+  .card-hover:hover {
+    @apply -translate-y-0.5 border-brand-300/70 shadow-card-hover dark:border-brand-700/50;
+  }
+
+  /* 内核状态点 */
+  .kernel-dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+
+  /* 正文排版 */
+  .prose-content {
+    @apply leading-[1.85] text-[16.5px] text-slate-700 dark:text-slate-300;
+  }
+  .prose-content h2 {
+    @apply mt-12 mb-4 scroll-mt-24 text-[1.6rem] font-bold text-slate-900 dark:text-slate-50;
+    @apply border-l-[3px] border-brand-500 pl-3.5;
+  }
+  .prose-content h3 {
+    @apply mt-9 mb-3 scroll-mt-24 text-xl font-semibold text-slate-900 dark:text-slate-100;
+  }
+  .prose-content p {
+    @apply my-5;
+  }
+  .prose-content ul {
+    @apply my-5 list-disc space-y-1.5 pl-6 marker:text-brand-500;
+  }
+  .prose-content ol {
+    @apply my-5 list-decimal space-y-1.5 pl-6 marker:text-brand-600 marker:font-mono;
+  }
+  .prose-content a {
+    @apply font-medium text-brand-700 underline decoration-brand-300 underline-offset-2 transition-colors hover:text-brand-800 hover:decoration-brand-500 dark:text-brand-400 dark:decoration-brand-700/60 dark:hover:text-brand-300;
+  }
+  .prose-content blockquote {
+    @apply my-6 rounded-r-xl border-l-[3px] border-brand-400 bg-brand-50/60 py-2 pl-4 pr-3 text-slate-600 italic dark:border-brand-600 dark:bg-brand-900/20 dark:text-slate-300;
+  }
+  .prose-content table {
+    @apply my-6 w-full border-collapse overflow-hidden rounded-xl text-sm;
+    @apply border border-slate-200 dark:border-slate-800;
+  }
+  .prose-content th {
+    @apply bg-slate-50 font-semibold text-slate-700 dark:bg-slate-800/60 dark:text-slate-200;
+  }
+  .prose-content th,
+  .prose-content td {
+    @apply border border-slate-200 px-3.5 py-2 text-left dark:border-slate-800;
+  }
+  .prose-content pre {
+    @apply my-6 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900 p-4 text-[13.5px] leading-relaxed shadow-inner dark:bg-black/60 dark:border-slate-800;
+  }
+  .prose-content code {
+    @apply font-mono text-[13px];
+  }
+  .prose-content :not(pre) > code {
+    @apply rounded-md bg-brand-50 px-1.5 py-0.5 font-mono text-[0.85em] text-brand-800 dark:bg-slate-800 dark:text-brand-300;
+  }
+  .prose-content img {
+    @apply mx-auto my-6 rounded-xl;
+  }
+  .prose-content hr {
+    @apply my-10 border-slate-200 dark:border-slate-800;
+  }
+}
+
+/* 阅读进度条 */
+.reading-progress {
+  @apply fixed left-0 top-0 z-50 h-[3px] bg-gradient-to-r from-brand-500 to-brand-400 transition-[width] duration-150;
+}
+
+/* 骨架屏 */
+.skeleton {
+  @apply animate-pulse rounded-lg bg-slate-200/80 dark:bg-slate-800/80;
+}
+
+/* 流式光标 */
+.stream-cursor::after {
+  content: "▋";
+  @apply ml-0.5 animate-caret-blink text-brand-500;
+}
+
+/* 隐藏滚动条（TOC/移动端横向条） */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 代码高亮：让 highlight.js 主题背景透明，避免覆盖卡片背景 */
+.prose-content pre code.hljs {
+  background: transparent !important;
+  padding: 0;
+  color: #e6e6e6;
+}
+.prose-content pre code {
+  color: inherit;
+}
+
+/* 暗色下覆盖 highlight.js token 颜色（默认 github 主题面向亮底） */
+.dark .prose-content pre {
+  color: #c9d1d9;
+}
+.dark .hljs-comment,
+.dark .hljs-quote {
+  color: #8b949e;
+}
+.dark .hljs-keyword,
+.dark .hljs-selector-tag,
+.dark .hljs-built_in,
+.dark .hljs-literal,
+.dark .hljs-doctag {
+  color: #ff7b72;
+}
+.dark .hljs-string,
+.dark .hljs-attr,
+.dark .hljs-meta,
+.dark .hljs-addition {
+  color: #a5d6ff;
+}
+.dark .hljs-number,
+.dark .hljs-symbol {
+  color: #79c0ff;
+}
+.dark .hljs-title,
+.dark .hljs-section,
+.dark .hljs-function .hljs-title {
+  color: #d2a8ff;
+}
+.dark .hljs-type,
+.dark .hljs-class .hljs-title,
+.dark .hljs-variable,
+.dark .hljs-template-variable {
+  color: #ffa657;
+}
+.dark .hljs-operator,
+.dark .hljs-punctuation {
+  color: #c9d1d9;
+}
+
+/* 尊重"减少动态效果"偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.venv
+**/venv
+server/data
+server/static
+web/test-results
+web/playwright-report
+web/e2e
+**/.env
+**/*.db
+.git
+docs

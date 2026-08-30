@@ -1,0 +1,21 @@
+services:
+  llm-notebook:
+    build: .
+    image: llm-notebook:latest
+    container_name: llm-notebook
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: prod
+      # 生产环境请通过 .env 或 shell 注入真实密钥
+      SECRET_KEY: ${SECRET_KEY:-change-me-please-use-a-long-random-string}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
+      # LLM：默认 mock，无需 Key 即可运行；接入真实模型时改为 openai 并填 LLM_API_KEY
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

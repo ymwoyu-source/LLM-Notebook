@@ -1,0 +1,9 @@
+{
+  "name": "llm-notebook-doc-gen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Document generator for LLM Notebook project",
+  "dependencies": {
+    "docx": "^8.5.0"
+  }
+}

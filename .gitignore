@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 环境变量与本地数据（勿提交密钥/数据库）
+.env
+server/.env
+server/data/*.db
+*.db
+
+# 前端
+node_modules/
+web/dist/
+# 后端托管的前端构建产物（由 scripts/build.ps1 生成）
+server/static/
+
+# Playwright
+web/test-results/
+web/playwright-report/
+web/blob-report/
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# CodeBuddy IDE 工作目录（记忆/团队等本地状态，不入库）
+.codebuddy/
+
+# 调试临时产物 / 运行日志
+_srv_*.log
+_tmp_*.py
+*.log
